@@ -5,13 +5,15 @@
 We extend Saha’s affirmative answer (Theorem 1.1, Zenodo 10.5281/zenodo.24849707, 5 December 2026) to Ha’s Problem 4.1 (arXiv:2611.01020v1, p. 13) by classifying the obstructions at equality. For integers k,q ≥ 2, let G be connected of order kq+2 with every independent (k+1)-set of degree sum at least (k+1)q. A spanning tree with adjacent tree-degree sums at most k+2 exists exactly when G is not the join of a q-vertex graph and an independent set of size (k−1)q+2.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25589396](https://doi.org/10.5281/zenodo.25589396)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25589395](https://doi.org/10.5281/zenodo.25589395)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [ha-2026-adjacent-degree-spanning-tree](https://mathesis-omega-research.apps.chrono-ai.fun/papers/ha-2026-adjacent-degree-spanning-tree?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Equality in Saha's bound for Ha's spanning-tree problem on adjacent degree sums. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/ha-2026-adjacent-degree-spanning-tree?version=2
+Haobo Ma, Wenlin Zhang (2026). Equality in Saha's bound for Ha's spanning-tree problem on adjacent degree sums. Mathesis, version 2. https://doi.org/10.5281/zenodo.25589396
 
 ## Statement progress
 
