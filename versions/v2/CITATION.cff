@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Equality in Saha's bound for Ha's spanning-tree problem on adjacent degree sums"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/ha-2026-adjacent-degree-spanning-tree?version=2"
+license: "CC-BY-4.0"

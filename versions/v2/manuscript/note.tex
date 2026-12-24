@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Equality in Saha's bound for Ha's spanning-tree problem on adjacent degree sums},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Equality in Saha's bound for Ha's spanning-tree problem on adjacent degree sums}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Saha's affirmative answer (5 December 2026, \cite[Theorem~1.1, p.~2]{Saha})
+to Ha's Problem~4.1 (arXiv:2611.01020v1, p.~13) by classifying the
+obstructions at equality.
+Let $k,q\ge2$ be integers. Suppose that in a connected graph of order
+$kq+2$ every independent set of $k+1$ vertices has degree sum at least
+$(k+1)q$. A spanning tree with degree sum at most $k+2$ across each tree
+edge exists unless the graph is the join of an arbitrary graph on $q$
+vertices and an independent set of size $(k-1)q+2$.
+Every such join is an obstruction. The proof exchanges the unique
+vertex outside a largest tree with each vertex of its larger colour class.
+\end{abstract}
+
+\section{The equality cases}
+All graphs are finite, simple and undirected. For a graph $G$ write
+$d_G(v)$ for the degree of $v$ and $N_G(v)$ for its neighbours.
+Let $\sigma_j(G)$ be the minimum degree sum of an independent set of
+$j$ vertices, or $+\infty$ if none exists. Fix an integer $k\ge2$.
+A tree $T$ is \emph{admissible} if $d_T(u)+d_T(v)\le k+2$ for every
+$uv\in E(T)$. Ha \cite[Problem~4.1, p.~13]{Ha} writes
+\begin{quote}
+``Let $G$ be a connected graph with order $n$. If $\sigma_{k+1}(G)\ge
+\frac{k+1}{k}(n-2)+1$, then $\Delta_2(G)\le k+2$.''
+\end{quote}
+Following the preceding paragraph and Saha \cite[p.~1]{Saha}, we read
+the conclusion as the existence of an admissible spanning tree.
+An ambient degree bound would fail on complete graphs with
+$2n-2>k+2$, since $\sigma_{k+1}=+\infty$.
+
+Saha \cite[Theorem~1.1, p.~2]{Saha} proved that the strict inequality
+$\sigma_{k+1}(G)>(k+1)(n-2)/k$ suffices. When equality is possible,
+which graphs still fail? Ha's complete bipartite examples
+\cite[Proposition~2.11, pp.~11--12]{Ha}, applied by Saha
+\cite[p.~2]{Saha} for $q\ge k$, allow arbitrary edges in the smaller part.
+We show that this accounts for every failure.
+
+\begin{theorem}\label{eq}
+Let $k,q\ge2$ be integers and $G$ a connected graph on $kq+2$ vertices.
+Suppose every independent set of $k+1$ vertices has degree sum at least
+$(k+1)q$. Then $G$ has no spanning tree $T$ satisfying
+$d_T(u)+d_T(v)\le k+2$ on every edge $uv$ of $T$ if and only if
+its vertices split into $q$ vertices and an independent set of
+$(k-1)q+2$ vertices with all edges between the two parts present.
+\end{theorem}
+
+We first give a self-contained proof of the tree assertion of Saha's
+theorem in contrapositive form. Saha's proof \cite[Case~2, p.~5]{Saha}
+uses the leaf count from Ha \cite[Claims~2.1--2.10]{Ha}.
+We count incidences along paths inside each branch, including the subtrees
+hanging off the paths. Keeping the outside vertex fixed during this count
+will let us vary the omitted vertex in the proof of Theorem~\ref{eq}.
+
+\begin{theorem}[Saha {\cite[Theorem~1.1]{Saha}}]\label{main}
+Let $G$ be a connected graph of order $n$ and $k\ge2$ an integer.
+If there is no spanning tree $T$ of $G$ with $d_T(u)+d_T(v)\le k+2$
+on every tree edge $uv$, some independent set $I$ of $k+1$ vertices satisfies
+\[
+ \sum_{u\in I}d_G(u)\le n-2+\left\lfloor\frac{n-2}{k}\right\rfloor .
+\]
+\end{theorem}
+Thus the sufficient integer threshold is $n-1+\lfloor(n-2)/k\rfloor$.
+It saves one over the rounded-up hypothesis of Problem~4.1 precisely
+when $k\nmid n-2$.
+
+\section{The outside vertex}
+Fix $G,n,k$ as in Theorem~\ref{main} and assume there is no admissible
+spanning tree. We start with the extremal choices of Ha
+\cite[Section~2.1]{Ha} and Saha \cite[Section~3]{Saha}. Choose an admissible tree
+$T$ of maximum order $t$, minimizing the number of leaves subject to this.
+Then $t<n$, and $t\ge2$ since a singleton has an admissible spanning
+tree and any edge is admissible. Put $X=V(T)$ and $d=d_T$.
+An edge of $T$ is \emph{tight} if its degree sum is $k+2$.
+
+If some degree exceeds $k$, it equals $k+1$ and every neighbour is a leaf,
+so $T$ is a star with centre $c$. Its leaves are independent in $G$,
+since replacing $cb$ by $ab$ for adjacent leaves $a,b$ lowers the leaf
+count and leaves degrees $k,2$ at $c,a$. No outside vertex $v$ sees two
+leaves $a,b$, since replacing $cb$ by $av,vb$ gives a larger admissible
+tree. The $k+1$ leaves therefore have degree sum at most
+$k+1+n-t=n-1$, as required since $n\ge k+3$.
+
+Henceforth $d\le k$. Fix an edge $yw$ of $G$ with $y\in X$ and
+$w\notin X$, which exists by connectivity. Among the minimizing trees
+on $X$ minimize also the number of tight edges at $y$. The star case
+applies to this choice as well. Write $S=N_G(w)\cap X$.
+
+\begin{lemma}\label{outside}
+Let $T$ be a maximum-order admissible tree in $G$ with maximum
+degree at most $k$. For $w\in V(G)\setminus V(T)$ put
+$S=N_G(w)\cap V(T)$. Then $k|S|\le |V(T)|-1$.
+In case of equality every vertex of $S$ has tree degree $k$
+and every edge of $T$ has exactly one endpoint in $S$.
+\end{lemma}
+\begin{proof}
+We use a matching in Saha's forest \cite[Lemma~2.1, pp.~2--4]{Saha}.
+Write $t=|V(T)|$ and $d=d_T$. Every $s\in S$ has a tight neighbour, since otherwise we could append
+$sw$. No two members of $S$ are adjacent in $T$, since subdividing
+their edge through $w$ would work as well.
+
+Put $L=\{s\in S:d(s)<k\}$. We can match $L$ to distinct tight neighbours.
+Indeed, if $s\in L$ has just one tight neighbour $u$, no other
+$r\in L$ has $u$ as a tight neighbour. Otherwise delete $ur$ and
+insert $sw,wr$. This reconnects the two sides through $s$ and $r$.
+The increase at $s$ is offset at $u$ on $su$, its other old edges
+had slack, and the new edges meet the bound since $d(s)+1,d(r)\le k$.
+Thus the singleton choices are private. For the remaining vertices
+the bipartite graph of tight choices is a forest with left degrees at
+least two. In each component root at a right vertex and match every
+left vertex to one of its children.
+
+Let $Y$ be the matched neighbours. They lie outside $S$ and have
+degree at least three. Summing the paired degrees gives
+\[
+ \sum_{v\in S\cup Y}d(v)=k|S|+2|L|.
+\]
+Only edges internal to $S\cup Y$ are counted twice. They lie in
+$T[L\cup Y]$, since a vertex of $S\setminus L$ has degree $k$ and
+cannot meet $Y$. If $L$ is nonempty this forest has at most $2|L|-1$ edges, so
+$t-1\ge k|S|+1$. If $L$ is empty the degree sum counts exactly
+the edges incident with $S$, each once. This proves both assertions.
+\end{proof}
+
+Returning to our chosen tree, no leaf has any neighbour outside $X$, since appending it would leave
+the old leaf of degree two. If $T$ is a path, the tight edge at $y$
+forces $k=2$ and $t\ge4$. Write the path as $v_1,\ldots,v_t$.
+There is no cycle on $X$ in $G$, since breaking it at $y$ and appending
+$yw$ gives a longer path. Thus the ends are independent and for each
+$i<t$ at most one of $v_1v_{i+1},v_iv_t$ belongs to $G$.
+Indeed, both would close a cycle by reversing the initial segment.
+The ends have total degree at most $t-1$.
+
+If $T$ branches, its leaves are again independent. For adjacent leaves
+in $G$, add their joining edge and delete an edge on their old path
+at a vertex of degree at least three. At most one leaf replaces the two,
+counting also an endpoint that stays a leaf. The new degrees at the
+endpoints are at most two, so admissibility is preserved.
+
+\section{Counting neighbours of the leaves}
+Suppose now that $T$ branches, so $k\ge3$. Take a tight edge $yx$
+as in Lemma~\ref{outside}. Both ends have degree at least two.
+Use the central set
+\[
+ C=\begin{cases}
+ \{y,x\}& d(x)\ge3,\\
+ \{y\}& d(x)=2 .
+ \end{cases}
+\]
+The components of $T-C$ will be called branches. Each has one edge
+to $C$, its \emph{stem}, and is rooted at the end of the stem outside
+$C$. There are $k$ branches, since $d(y)+d(x)-2=k$ in the first
+case and $d(y)=k$ in the second. Choose one tree leaf in each branch,
+forming a set $U$. Write $m(v)=|N_G(v)\cap U|$ for $v\in X$.
+Call $v$ heavy if $m(v)\ge2$. In particular a heavy vertex in a
+branch sees a chosen leaf of another branch.
+
+\begin{lemma}\label{local}
+We have $\sum_{v\in C}m(v)\le k$. Each branch root has $m\le1$.
+Every heavy vertex in a branch lies on a tight edge.
+\end{lemma}
+\begin{proof}
+In the following exchanges, a leaf acquiring one edge has degree at
+most two, so all its incident edges satisfy the bound provided the
+other degrees remain at most $k$. When we cut a stem at $y$, we can
+add $yw$ to restore its degree and obtain a larger tree.
+When we cut a stem at $x\in C$, the degree of $x$ stays at least two.
+
+If $x\in C$, a chosen leaf on the $y$ side cannot see $x$.
+Replacing $yx$ by that edge and adding $yw$ would enlarge the tree.
+A chosen leaf on the $x$ side cannot see $y$, since replacing $xy$
+by that edge reduces the leaf count. This proves the central bound,
+which is immediate for $C=\{y\}$.
+
+Suppose a leaf $a$ of another branch sees a vertex $v$ of a branch
+$B$ with stem $hr$. Cut $hr$ and add $av$. If $v=r$ its degree is
+unchanged. For $h=y$ we add $yw$, and for $h=x$ we lose the leaf
+$a$ with no new leaf. This rules out $v=r$.
+If $v\ne r$ lies on no tight edge, increasing its degree by one
+is harmless. Indeed $d(v)<k$, since a vertex of degree $k$ with
+only leaf neighbours would make $T$ a star of maximum degree $k$,
+contrary to the existence of a tight edge.
+Again $h=y$ allows enlargement. For $h=x$, the root $r$ was
+internal and may become a leaf, so the leaf count does not increase.
+If $a$ lies on the $x$ side, no neighbour of $y$ increases in
+degree and $xy$ ceases to be tight, contradicting the last minimization.
+If $a$ lies on the $y$ side, cut $yx$ instead of $hr$ and add
+$av,yw$, which enlarges the tree.
+\end{proof}
+
+\begin{lemma}\label{branch}
+For every branch $B$ we have $\sum_{v\in B}m(v)\le |B|-1$.
+\end{lemma}
+\begin{proof}
+Follow the path from the root to the chosen leaf of $B$. Every
+subtree hanging off this path contains no member of $U$, and its
+attachment on the path has degree at least three. Repeat the
+decomposition inside each such subtree, following a path from its
+root to any descendant leaf. We estimate
+\[
+ F(Q)=\sum_{v\in Q}(1-m(v))
+\]
+for $Q=B$ and for each of these rooted subtrees.
+
+First consider any one of the paths. Its last vertex has $m=0$
+by independence of the leaves. Its first has $m\le1$ by
+Lemma~\ref{local} for $B$, and $m=0$ for a hanging subtree.
+Indeed, in the latter case replacing its attachment edge by an edge
+from the root to a chosen leaf would reduce the leaf count.
+
+For a heavy vertex $v$ on this path let $p$ be its predecessor. We claim
+\begin{equation}\label{pair}
+ d(p)=2,\qquad m(p)\le1,\qquad m(p)+m(v)\le k .
+\end{equation}
+Choose $a\in U$ outside $Q$ adjacent to $v$. This is possible since
+$Q$ contains at most one chosen leaf. Replacing $pv$ by $av$
+would save a leaf if $d(p)\ge3$, so $d(p)=2$.
+
+Suppose $p$ sees $b\in U$ distinct from $a$. Delete $pv$ and the
+edge attaching $Q$ to its parent, and add $av,bp$. This is a tree
+on $X$ since $a$ lies outside $Q$ and $b$ lies either outside $Q$
+or in the part below $v$ containing the terminal leaf. The part
+containing $p$ has no chosen leaf. The degrees of $p,v$ do not increase. If $p$ is the root, it loses
+two edges and gains one, becoming a leaf. If the attachment is at $y$, add $yw$,
+contradicting maximality. Otherwise the attachment vertex outside
+$Q$ had degree at least three. The two leaves $a,b$ are lost and
+at most the root of $Q$ becomes a leaf, also impossible.
+Consequently the only possible chosen neighbour of $p$ is $a$.
+If it occurs, the argument applies to every chosen neighbour of $v$
+outside $Q$, so $v$ has at most two chosen neighbours in total.
+This proves \eqref{pair} since $k\ge3$.
+
+We prove by induction from the smallest subtrees upwards that
+$F(Q)\ge1$, and that $F(Q)\ge d(r)$ when the root $r$ has $m(r)=0$
+and $d(r)\ge3$. Assign to each path vertex $v$ the sum $b(v)$ of
+$F$ over its hanging subtrees. For nonterminal vertices
+$b(v)\ge d(v)-2$ by induction. Thus the path contributions
+$1-m(v)+b(v)$ are nonnegative except possibly at heavy vertices.
+
+Group each heavy $v$ with $p$. If $d(v)=k$, their combined
+contribution is at least $2-k+(k-2)=0$. Otherwise a tight neighbour
+$c$ of $v$ must be a child of degree at least three by
+\eqref{pair} and Lemma~\ref{local}.
+If $c$ is off the path, its subtree root has $m(c)=0$, so
+$b(v)\ge d(v)-3+d(c)=k-1$ by the stronger induction bound.
+If $c$ is on the path, include it in the group. It has $m(c)\le1$
+by \eqref{pair} applied to a putative heavy successor of $v$.
+The triple contributes at least
+\[
+ 3-(k+1)+(d(v)-2)+(d(c)-2)=0.
+\]
+The groups are disjoint since a heavy vertex has a predecessor with $m\le1$
+of degree two, whereas an included successor has degree at least three.
+The terminal leaf contributes one separately. A root with $m(r)=0$
+and $d(r)\ge3$ also remains separate and contributes at least
+$1+d(r)-2$. This proves both induction bounds and the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+For a branching tree the preceding lemmas and confinement of leaf
+neighbours to $X$ give
+\[
+ \sum_{u\in U}d_G(u)=\sum_{v\in X}m(v)
+ \le k+\sum_B(|B|-1)=t-|C|\le t-1 .
+\]
+For a path use its two ends as $U$, as above. Then $U\cup\{w\}$
+is independent and has degree sum at most
+\[
+ (t-1)+(n-t-1)+|S|\le n-2+\left\lfloor(t-1)/k\right\rfloor ,
+\]
+by Lemma~\ref{outside}. Since $t\le n-1$, this suffices.
+\end{proof}
+
+\section{Exchanging the omitted vertex}
+\begin{proof}[Proof of Theorem~\ref{eq}]
+First let $A,B$ be the indicated parts, with $|A|=q$. Vertices of $B$
+have degree $q$ and those of $A$ have degree at least $|B|>q$.
+Since $|B|\ge k+1$, the minimum sum is exactly $(k+1)q$.
+Every spanning tree has $kq+1$ edges, each incident with $A$.
+Some vertex of $A$ therefore has tree degree at least $k+1$.
+If the tree were admissible, all neighbours of that vertex would
+be leaves and the tree would be a star with at most $k+2$ vertices,
+too few.
+
+Conversely suppose there is no admissible spanning tree. Take an admissible tree $T$ of
+maximum order $t$ with the fewest leaves, and take any outside vertex
+$w$ adjacent to $X=V(T)$. The star case of Section~2 is impossible
+since $n-1=kq+1<(k+1)q$. Optimizing at a neighbour of $w$ on the
+same set $X$ as in Section~2, the count at the end of Section~3 gives
+\[
+ (k+1)q \le \sigma_{k+1}(G)
+ \le n-2+|N_G(w)\cap X|
+ \le kq+(t-1)/k \le (k+1)q .
+\]
+Thus $t=n-1$ and $A=N_G(w)$ has size $q$. Lemma~\ref{outside}
+applies to the original $T$ as well, since equality in its bound
+depends only on $X$ and $w$. Hence $A$ is one colour class of $T$,
+and the other has size $(k-1)q+1>q$.
+
+For any $z\in X\setminus A$, replace $z$ in $T$ by $w$, keeping
+all its tree neighbours. These edges exist since those neighbours
+belong to $A$. The new tree is isomorphic to $T$, so it too has
+maximum order and the fewest leaves. Its only omitted vertex is $z$.
+The same argument forces $N_G(z)$ to be its colour class of size $q$.
+A connected tree has a unique bipartition up to interchange, and
+$A$ is still the smaller class. Thus $N_G(z)=A$ for every such $z$.
+Together with $N_G(w)=A$, this gives the required partition.
+\end{proof}
+
+For the remaining positive integral case $n=k+2$, every spanning tree
+works, since the endpoints of an edge in a tree have disjoint open
+neighbourhoods and hence degree sum at most the order of the tree.
+
+\paragraph{Verification.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/b65007c10580e5cbb992dd82b4d426577ee2b167/D5/S3/Combinatorics/Graph/SpanningTree/AdjacentDegreeExtension.lean}{\texttt{AdjacentDegreeExtension.lean}},
+\texttt{AdjacentDegreeBound} uses tree edges and tree degrees.
+The declaration \nolinkurl{mul_card_neighbors_le_of_no_extension}
+gives the inequality in Lemma~\ref{outside} on adjoining one vertex
+when no admissible spanning tree exists on the enlarged set.
+In \href{https://github.com/the-omega-institute/trureturing/blob/b65007c10580e5cbb992dd82b4d426577ee2b167/D5/S3/Combinatorics/Graph/SpanningTree/AdjacentDegreeExtremal.lean}{\texttt{AdjacentDegreeExtremal.lean}},
+\nolinkurl{exists_independent_degree_sum_le_of_no_bounded_spanning_tree}
+gives the witness in Theorem~\ref{main}.
+In \href{https://github.com/the-omega-institute/trureturing/blob/b65007c10580e5cbb992dd82b4d426577ee2b167/D5/S3/Combinatorics/Graph/SpanningTree/HaProblem41.lean}{\texttt{HaProblem41.lean}},
+\nolinkurl{exists_bounded_spanning_tree_of_integer_degree_sum}
+gives the integer threshold and \nolinkurl{ha_problem_4_1} the proposed
+implication after clearing denominators.
+The equality arguments and the path decomposition have written proofs.
+The accompanying program checks both theorems for connected labelled graphs
+through order six and $2\le k\le n$.
+
+\begin{thebibliography}{9}
+\bibitem{Ha} Pham Hoang Ha, \emph{Spanning tree with bounded degree
+sum of two adjacent vertices}, \href{https://arxiv.org/abs/2611.01020v1}{arXiv:2611.01020v1} (2026).
+\bibitem{Saha} Arun Saha, \emph{A Sharp $\sigma_{k+1}(G)$ Condition for
+Spanning Trees with Bounded Adjacent Degree Sum},
+\href{https://github.com/arunsahabytes/math-research/blob/7f1bec6c49dcc31df5e015860296cf04f02088d0/spanning-tree-adjacent-degree-sum/spanning_tree_sigma_k_plus_1.pdf}{2 December 2026},
+Zenodo, 5 December 2026,
+\href{https://doi.org/10.5281/zenodo.24849707}{doi:10.5281/zenodo.24849707}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
